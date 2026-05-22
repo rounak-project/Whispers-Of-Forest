@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Whispers of the Forest</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#e6f4ea;
+      color:#222;
+      line-height:1.6;
+    }
+
+    /* HEADER */
+
+    header{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('images/gallery/forest1.jpg');
+
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content{
+      max-width:900px;
+    }
+
+    .hero-content h1{
+      font-size:70px;
+      text-shadow:4px 4px 10px black;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:24px;
+      margin-bottom:30px;
+    }
+
+    .hero-btn{
+      display:inline-block;
+      padding:14px 28px;
+      background:#2e8b57;
+      color:white;
+      text-decoration:none;
+      border-radius:30px;
+      font-size:18px;
+      transition:0.3s;
+    }
+
+    .hero-btn:hover{
+      background:#145214;
+      transform:scale(1.05);
+    }
+
+    /* NAVBAR */
+
+    nav{
+      background:#0b3d0b;
+      padding:15px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      text-align:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 15px;
+      font-size:18px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#90ee90;
+    }
+
+    section{
+      padding:80px 20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    h2{
+      text-align:center;
+      font-size:42px;
+      color:#145214;
+      margin-bottom:30px;
+    }
+
+    .intro{
+      text-align:center;
+      max-width:950px;
+      margin:auto;
+      font-size:20px;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .card{
+      width:320px;
+      background:white;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 6px 15px rgba(0,0,0,0.3);
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      color:#0b6623;
+      margin-bottom:10px;
+      font-size:26px;
+    }
+
+    .card-content p{
+      font-size:16px;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+      border-radius:15px;
+      transition:0.4s;
+      box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    /* FACTS */
+
+    .facts{
+      background:#c8e6c9;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 5px 10px rgba(0,0,0,0.2);
+      margin-top:40px;
+    }
+
+    .facts ul{
+      margin-left:25px;
+      font-size:20px;
+    }
+
+    .facts li{
+      margin-bottom:15px;
+    }
+
+    /* QUOTE */
+
+    .quote{
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('images/gallery/forest2.jpg');
+
+      background-size:cover;
+      background-position:center;
+      text-align:center;
+      color:white;
+      padding:120px 20px;
+    }
+
+    .quote h2{
+      color:white;
+      font-size:50px;
+      margin-bottom:20px;
+    }
+
+    .quote p{
+      font-size:28px;
+      max-width:900px;
+      margin:auto;
+    }
+
+    /* STUDENT SECTION */
+
+    .student-box{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:40px;
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 6px 15px rgba(0,0,0,0.2);
+      margin-top:40px;
+    }
+
+    .student-box img{
+      width:250px;
+      height:250px;
+      object-fit:cover;
+      border-radius:20px;
+      border:5px solid #145214;
+    }
+
+    .student-details{
+      max-width:500px;
+    }
+
+    .student-details h3{
+      color:#145214;
+      font-size:36px;
+      margin-bottom:20px;
+    }
+
+    .student-details p{
+      font-size:20px;
+      margin-bottom:10px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#0b3d0b;
+      color:white;
+      text-align:center;
+      padding:30px;
+      font-size:18px;
+      margin-top:50px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      .hero-content p{
+        font-size:18px;
+      }
+
+      nav a{
+        display:block;
+        margin:10px 0;
+      }
+
+      h2{
+        font-size:32px;
+      }
+
+      .card{
+        width:100%;
+      }
+
+      .student-box{
+        flex-direction:column;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="hero-content">
+
+      <h1>Whispers of the Forest</h1>
+
+      <p>
+        Discover the magical world of Flora and Fauna.
+        Explore forests, trees, flowers, birds, and wildlife
+        that make nature beautiful and full of life.
+      </p>
+
+      <a href="#flora" class="hero-btn">Explore Nature</a>
+
+    </div>
+
+  </header>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+
+    <a href="#about">About</a>
+    <a href="#flora">Flora</a>
+    <a href="#fauna">Fauna</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#save">Save Nature</a>
+    <a href="#student">Student Info</a>
+	
+
+  </nav>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="container">
+
+      <h2>About Forests 🌍</h2>
+
+      <p class="intro">
+        Forests are one of the most valuable gifts of nature.
+        Flora includes plants, flowers, trees, and forests.
+        Fauna includes animals, birds, insects, and aquatic life.
+        Forests provide oxygen, medicines, food, wood, rainfall,
+        and homes for countless living creatures.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FLORA -->
+
+  <section id="flora">
+
+    <div class="container">
+
+      <h2>Flora - Plants and Trees 🌿</h2>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <img src="images/flora/banyan-tree1.jpg" alt="Banyan Tree">
+		  <img src="images/flora/banyan-tree2.jpg" alt="Banyan Tree">
+		  <img src="images/flora/banyan-tree3.jpg" alt="Banyan Tree">
+
+          <div class="card-content">
+
+            <h3>Banyan Tree</h3>
+
+            <p>
+              The Banyan tree is India's national tree.
+              It is very large and gives shade to humans and animals.
+			  
+			  <br><br>
+			  
+			  <b>Facts -</b><br>
+			  <p>
+             Banyan trees grow roots from their branches.<br>
+             A single banyan tree can cover a very large area.
+			  </p>
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <img src="images/flora/lotus-flower1.jpg" alt="Lotus Flower">
+		  <img src="images/flora/lotus-flower2.jpg" alt="Lotus Flower">
+		  <img src="images/flora/lotus-flower3.jpg" alt="Lotus Flower">
+
+          <div class="card-content">
+
+            <h3>Lotus Flower</h3>
+
+            <p>
+              Lotus is India's national flower.
+              It grows in ponds and symbolizes purity and peace.
+			  
+			  <br><br>
+			  
+			  <b>Facts -</b><br>
+			  <p>
+              Lotus leaves can repel water and stay clean.<br>
+              Some lotus seeds can grow even after hundreds of years.
+			  </p>
+            </p>
+
+          </div>
+
+        </div>
+		
+		      <div class="card">
+
+          <img src="images/flora/sun-flower1.jpg" alt="Lotus Flower">
+		  <img src="images/flora/sun-flower2.jpg" alt="Lotus Flower">
+		  <img src="images/flora/sun-flower3.jpg" alt="Lotus Flower">
+
+          <div class="card-content">
+
+            <h3>Sun Flower</h3>
+
+            <p>
+              Sunflowers are tall, bright yellow flowers that follow the sun across the sky.
+              They symbolize warmth, positivity, and loyalty in many cultures.
+			  
+			  <br><br>
+			  
+			    <b>Facts -</b><br>
+			  <p>
+          Young sunflowers follow the Sun during the day.<br>
+          A sunflower head contains thousands of tiny flowers.
+			  </p>
+            </p>
+
+          </div>
+
+        </div>
+		
+		      <div class="card">
+
+          <img src="images/flora/lavender1.jpg" alt="Lotus Flower">
+		  <img src="images/flora/lavender2.jpg" alt="Lotus Flower">
+		  <img src="images/flora/lavender3.jpg" alt="Lotus Flower">
+
+          <div class="card-content">
+
+            <h3>Lavender Flower</h3>
+
+            <p>
+             Lavender is a fragrant purple herb known for its calming scent and soothing properties.
+             It symbolizes serenity, grace, and healing in many traditions .
+			 
+			 <br><br>
+			 
+			  <b>Facts -</b><br>
+			  <p>
+              Lavender oil is often used in perfumes and soaps.<br>
+              Bees are highly attracted to lavender flowers.
+			  </p>
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <img src="images/flora/neem-tree1.jpg" alt="Neem Tree">
+		  <img src="images/flora/neem-tree2.jpg" alt="Neem Tree">
+		  <img src="images/flora/neem-tree3.jpg" alt="Neem Tree">
+
+          <div class="card-content">
+
+            <h3>Neem Tree</h3>
+
+            <p>
+              Neem tree is known for medicinal properties.<br>
+              Its leaves and bark are used in medicines.
+			  
+			  <br><br>
+			  
+			   <b>Facts -</b><br>
+			  <p>
+               Neem leaves are naturally antibacterial.<br>
+               Neem trees can survive in very hot weather. 
+			  </p>
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <img src="images/flora/rose-flower1.jpg" alt="Rose Flower">
+		  <img src="images/flora/rose-flower2.jpg" alt="Rose Flower">
+		  <img src="images/flora/rose-flower3.jpg" alt="Rose Flower">
+
+          <div class="card-content">
+
+            <h3>Rose Flower</h3>
+
+            <p>
+              Roses are colorful and fragrant flowers loved around the world.
+			  
+			  <br><br>
+			    
+			  <b>Facts -</b><br>
+			  <p>
+               Roses have existed for millions of years.<br>
+               Rose petals are used to make perfume and rose water.
+			  </p>
+            </p>
+
+          </div>
+		  
+		  
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAUNA -->
+
+  <section id="fauna">
+
+    <div class="container">
+
+      <h2>Fauna - Animals and Birds 🐅</h2>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <img src="images/fauna/tiger1.jpg" alt="Tiger">
+		  <img src="images/fauna/tiger2.jpg" alt="Tiger">
+		  <img src="images/fauna/tiger3.jpg" alt="Tiger">
+
+          <div class="card-content">
+
+            <h3>Tiger</h3>
+
+            <p>
+              Tiger is India's national animal.
+              It is strong, powerful, and lives in forests.
+			  
+			  <br><br>
+			  
+			  <b>Facts -</b><br>
+			  <p>
+              Every tiger has unique stripes.<br>
+              Tigers are excellent swimmers.
+			  </p>
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <img src="images/fauna/elephant1.jpg" alt="Elephant">
+		  <img src="images/fauna/elephant2.jpg" alt="Elephant">
+		  <img src="images/fauna/elephant3.jpg" alt="Elephant">
+
+          <div class="card-content">
+
+            <h3>Elephant</h3>
+
+            <p>
+              Elephants are intelligent animals with excellent memory.
+			  
+			  <br><br>
+			  
+			  <b>Facts -</b><br>
+			  
+			  
+			  <p>
+               Elephant can communicate using vibrations in the ground.<br>
+               An elephant’s trunk has over 40,000 muscles. 
+			  </p> 
+			  
+			 </p>
+
+          </div>
+
+        </div>
+		
+		        <div class="card">
+
+          <img src="images/fauna/monkey1.jpg" alt="Elephant">
+		  <img src="images/fauna/monkey2.jpg" alt="Elephant">
+		  <img src="images/fauna/monkey3.jpg" alt="Elephant">
+
+          <div class="card-content">
+
+            <h3>Monkey</h3>
+
+            <p>
+			 Monkeys are clever, lively primates with quick movements.
+             They represent playfulness and curiosity in nature.
+			 
+			 <br><br>
+			 
+			 <b>Facts -</b><br>
+			  <p>
+              Monkey use their tails for balance while climbing.<br>
+              Some monkeys wash their food before eating it.
+			  </p>
+
+            </p>
+
+          </div>
+
+        </div>
+		
+		        <div class="card">
+
+          <img src="images/fauna/capybara1.jpg" alt="Elephant">
+		  <img src="images/fauna/capybara2.jpg" alt="Elephant">
+		  <img src="images/fauna/capybara3.jpg" alt="Elephant">
+
+          <div class="card-content">
+
+            <h3>Capybara</h3>
+
+            <p>
+			 Capybaras are gentle, social rodents often found near water.  
+             They symbolize calmness, friendliness, and harmony with nature.
+
+             <br><br>			 
+			 
+			  <b>Facts -</b><br>
+			  <p>
+              Capybara are the world’s biggest rodents.<br>
+              Capybaras can stay underwater for about 5 minutes.
+			  </p>
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <img src="images/fauna/peacock1.jpg" alt="Peacock">
+		  <img src="images/fauna/peacock2.jpg" alt="Peacock">
+		  <img src="images/fauna/peacock3.jpg" alt="Peacock">
+
+          <div class="card-content">
+
+            <h3>Peacock</h3>
+
+            <p>
+              Peacock is India's national bird and is famous for colorful feathers
+			  
+			    <br><br>
+				
+			 
+			    <b>Facts -</b><br>
+			  <p>
+              Peacock feathers create color using light, not dye.<br>
+              Peacocks can “hear” sounds humans can’t.
+			  </p>
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+
+          <img src="images/fauna/deer1.jpg" alt="Deer">
+		  <img src="images/fauna/deer2.jpg" alt="Deer">
+		  <img src="images/fauna/deer3.jpg" alt="Deer">
+
+          <div class="card-content">
+
+            <h3>Deer</h3>
+
+          
+            <p>
+              Deer are gentle and fast-running animals found in forests.
+			  
+			  <br><br>
+			  
+			   <b>Facts -</b><br>
+			  <p>
+               Deer can run up to 50 km/h.<br>
+              A deer’s antlers fall off and grow back every year.
+			  </p>
+            </p>
+			
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+
+    <div class="container">
+
+      <h2>Forest Gallery 📸</h2>
+
+      <div class="gallery">
+
+        <img src="images/gallery/forest1.jpg" alt="Forest Image">
+
+        <img src="images/gallery/forest2.jpg" alt="Forest Image">
+
+        <img src="images/gallery/forest3.jpg" alt="Forest Image">
+
+        <img src="images/gallery/forest4.jpg" alt="Forest Image">
+
+        <img src="images/gallery/forest5.jpg" alt="Forest Image">
+
+        <img src="images/gallery/forest6.jpg" alt="Forest Image">
+		
+		<img src="images/gallery/forest7.jpg" alt="Forest Image">
+		
+		<img src="images/gallery/forest8.jpg" alt="Forest Image">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- QUOTE -->
+
+  <section class="quote">
+
+    <h2>Nature Quote 🍃</h2>
+
+    <p>
+      “The Earth does not belong to us.
+      We belong to the Earth.”
+    </p>
+
+  </section>
+
+  <!-- SAVE NATURE -->
+
+  <section id="save">
+
+    <div class="container">
+
+      <h2>Save Nature 🌱</h2>
+
+      <div class="facts">
+
+        <ul>
+
+          <li>Plant more trees and protect forests.</li>
+
+          <li>Save wild animals and birds.</li>
+
+          <li>Reduce plastic pollution.</li>
+
+          <li>Keep rivers and lakes clean.</li>
+
+          <li>Do not cut trees unnecessarily.</li>
+
+          <li>Use water carefully and avoid wastage.</li>
+
+          <li>Spread awareness about wildlife conservation.</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STUDENT INFO -->
+
+  <section id="student">
+
+    <div class="container">
+
+      <h2>Student Information 👨‍🎓</h2>
+
+      <div class="student-box">
+
+        <img src="images/student/student.jpg" alt="Student Photo">
+
+        <div class="student-details">
+
+          <h3>Rounak Singh</h3>
+
+          <p><strong>Class:</strong> 7E</p>
+
+          <p><strong>School Roll Number:</strong> 22</p>
+
+          <p><strong>School:</strong> Delhi World Public School, Noida Extension</p>
+
+          <p><strong>Year:</strong> 2026</p>
+
+          <p>
+            This project is created to spread awareness about forests,
+            wildlife, and environmental conservation.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      Created by Rounak Singh | Whispers of the Forest 🌿 | 2026
+    </p>
+
+  </footer>
+
+</body>
+
+</html>
+
